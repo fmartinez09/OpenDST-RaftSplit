@@ -1,0 +1,13 @@
+services:
+  raft-0:
+    class: dev.fmartinez.raft.RaftNode
+    ip: 10.0.0.1
+    args: ["raft-0", "raft-1@10.0.0.2:9000", "raft-2@10.0.0.3:9000"]
+  raft-1:
+    class: dev.fmartinez.raft.RaftNode
+    ip: 10.0.0.2
+    args: ["raft-1", "raft-0@10.0.0.1:9000", "raft-2@10.0.0.3:9000"]
+  raft-2:
+    class: dev.fmartinez.raft.RaftNode
+    ip: 10.0.0.3
+    args: ["raft-2", "raft-0@10.0.0.1:9000", "raft-1@10.0.0.2:9000"]
